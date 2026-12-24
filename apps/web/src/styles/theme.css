@@ -1,0 +1,147 @@
+/*
+  PackPass design tokens as a Tailwind theme (palette: Sunbeam, light mode only).
+  Each name becomes utilities: --color-action gives bg-action, text-action and border-action.
+  Tailwind's own colors, radii, shadows and breakpoints are removed, so only ours can be used.
+*/
+@theme static {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* ---------- Colors ---------- */
+  --color-*: initial;
+
+  --color-surface: #ffffff;
+  --color-sunken: #fbf8ee;
+  --color-ink: #1b1600;
+  --color-muted: #625a44;
+  --color-line: #efe9d6;
+  --color-line-strong: #ddd4b8;
+
+  /* Yellow. Buttons carry ink text. Brand-colored text on white uses action-text. */
+  --color-action: #ffc21a;
+  --color-action-hover: #f2b000;
+  --color-action-tint: #fff0bf;
+  --color-action-text: #7a5600;
+
+  /* Pink: saves, live and free badges. */
+  --color-highlight: #d81b6a;
+  --color-highlight-hover: #b8135a;
+  --color-highlight-tint: #ffe0ec;
+
+  --color-success: #1a7f46;
+  --color-success-tint: #ddf3e6;
+  --color-warning: #8a5300;
+  --color-warning-tint: #fff3d6;
+  --color-danger: #c8202f;
+  --color-danger-tint: #ffe3e6;
+  --color-info: #1f62c4;
+  --color-info-tint: #e1edfc;
+
+  /* Club categories: solid for icons, tint for backgrounds, text for words on the tint. */
+  --color-academic: #3b5bdb;
+  --color-academic-tint: #e7ecff;
+  --color-academic-text: #2b44b0;
+  --color-athletic: #2f9e44;
+  --color-athletic-tint: #e3f6e8;
+  --color-athletic-text: #1f7a33;
+  --color-common: #0fa3a3;
+  --color-common-tint: #ddf4f4;
+  --color-common-text: #0b7272;
+  --color-ethnic: #e8920c;
+  --color-ethnic-tint: #fff0d4;
+  --color-ethnic-text: #8f5200;
+  --color-political: #d6293e;
+  --color-political-tint: #ffe3e6;
+  --color-political-text: #b01d31;
+  --color-religious: #8e4cc0;
+  --color-religious-tint: #f3e8fa;
+  --color-religious-text: #7435a0;
+
+  /* Campus map: neutral buildings, green grass, blue windows. */
+  --color-map-grass-light: #d9f0cc;
+  --color-map-grass: #a9db92;
+  --color-map-grass-dark: #6fbf5a;
+  --color-map-window-light: #9ccbf5;
+  --color-map-window: #4a9bea;
+  --color-map-wall: #f4f2f8;
+  --color-map-wall-shade: #e4e1ec;
+  --color-map-roof: #ffffff;
+  --color-map-road: #eceaf1;
+  --color-map-water: #cfe6f7;
+
+  /* ---------- Type ---------- */
+  --text-*: initial;
+  --text-display: 2.75rem;
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  --text-h1: 2rem;
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h2: 1.5rem;
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.01em;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.45;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.45;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.35;
+  --text-xs--letter-spacing: 0.01em;
+
+  /* ---------- Space ---------- */
+  /* Numbers are steps of 4px, so p-4 is 16px. Touch targets are at least size-11 (44px). */
+  --spacing: 0.25rem;
+  --spacing-gutter: 16px;
+
+  /* ---------- Shape ---------- */
+  --radius-*: initial;
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 20px; /* inputs, small cards */
+  --radius-lg: 28px; /* event cards, photos */
+  --radius-xl: 36px; /* sheets, tickets */
+  --radius-pill: 999px;
+
+  --shadow-*: initial;
+  --shadow-1: 0 1px 2px rgb(27 22 0 / 0.06), 0 6px 16px rgb(27 22 0 / 0.06);
+  --shadow-2: 0 2px 4px rgb(27 22 0 / 0.06), 0 14px 32px rgb(27 22 0 / 0.12);
+  --shadow-sheet: 0 -8px 40px rgb(27 22 0 / 0.16);
+  --shadow-action: 0 8px 20px rgb(255 194 26 / 0.32);
+  --shadow-focus: 0 0 0 3px #ffffff, 0 0 0 5px #1b1600;
+
+  /* ---------- Screens ---------- */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 30rem; /* 480 */
+  --breakpoint-md: 48rem; /* 768 */
+  --breakpoint-lg: 64rem; /* 1024 */
+  --breakpoint-xl: 80rem; /* 1280 */
+
+  /* ---------- Motion ---------- */
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Headings and page edges grow on wider screens. */
+@layer theme {
+  @media (width >= 48rem) {
+    :root {
+      --text-display: 4rem;
+      --text-h1: 2.5rem;
+      --text-h2: 1.75rem;
+      --spacing-gutter: 24px;
+    }
+  }
+
+  @media (width >= 64rem) {
+    :root {
+      --text-display: 5.5rem;
+      --spacing-gutter: 40px;
+    }
+  }
+}

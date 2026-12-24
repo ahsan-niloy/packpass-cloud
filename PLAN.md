@@ -26,7 +26,7 @@ Prices are in USD. Main prices and free limits were checked on 2026-12-23. Cents
 
 | Layer | Technology | Cost per month |
 | --- | --- | --- |
-| Frontend | React, TypeScript, Vite, React Router | $0 |
+| Frontend | React, TypeScript, Vite, React Router, Tailwind CSS | $0 |
 | Website hosting | S3 and the CloudFront flat-rate Free plan: 100 GB transfer, 1M requests, 5 firewall rules, one distribution, Route 53 DNS, TLS certificate, no overage charges | $0 |
 | API | Node, TypeScript, Express, Zod | $0 |
 | API hosting | AWS Lambda (Docker image) and API Gateway | $0 to a few cents |
@@ -130,10 +130,10 @@ Phases 1-5 run on the Mac and cost nothing. Each phase is its own pull request, 
 Detailed steps: [docs/phase-1.md](docs/phase-1.md)
 
 - [x] Create the project folders and GitHub repo
-- [ ] Set up the React app, Express API and shared package
+- [x] Set up the React app, Express API and shared package
 - [x] Docker Compose with PostgreSQL and a local email inbox
 - [x] Database schema, migrations and demo data
-- [ ] Error handling, logging and a health check page
+- [x] Error handling, logging and a health check page
 - [ ] GitHub Actions: type check, lint, tests, Docker build, secret scan
 
 **Done when:** one command starts everything, and all checks pass on GitHub.
@@ -161,7 +161,7 @@ Detailed steps: [docs/phase-1.md](docs/phase-1.md)
 
 ### Phase 4: Student screens
 
-- [ ] Move the design tokens and components into React
+- [ ] Rebuild the design components in React and Tailwind (the tokens moved in Phase 1)
 - [ ] Campus map with event pins and drag-up event list
 - [ ] Event, seat map, checkout and ticket screens
 - [ ] Login, sign up, password reset, profile and settings
@@ -243,6 +243,7 @@ Do the main parts of Phase 6 here to get a live link sooner and find deployment 
 | Decision | Choice | Why |
 | --- | --- | --- |
 | Language | TypeScript for frontend and API | One language, shared rules and types |
+| Styling | Tailwind CSS, with the PackPass design tokens as its theme | Widely used, and only our own colors and sizes are available |
 | Database | PostgreSQL | Strong row locking, widely used |
 | Database host | Neon, over Supabase and Aurora | Free, wakes by itself, no weekly pause to fix by hand |
 | Database driver | `pg` over TCP | Holds the row locks Goal 1 needs, and works the same on local PostgreSQL and Neon |

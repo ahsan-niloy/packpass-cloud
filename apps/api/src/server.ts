@@ -1,8 +1,27 @@
+import { createDb } from "@packpass/db";
 import { createApp } from "./app.ts";
+import { readEnv } from "./core/env.ts";
+import { createLogger } from "./core/logger.ts";
 
-const port = Number(process.env.API_PORT ?? 3001);
+const env = readEnv(process.env);
+const logger = createLogger(env.LOG_LEVEL);
+const db = createDb(env.DATABASE_URL);
 
-createApp().listen(port, "127.0.0.1", (error) => {
+// Without this, a database restart would stop the API.
+db.$client.on("error", (err) => logger.error({ err }, "lost a database connection"));
+
+const server = createApp({ db, logger }).listen(env.API_PORT, "127.0.0.1", (error) => {
   if (error) throw error;
-  console.log(`API running at http://localhost:${port}/api/health`);
+  logger.info(`API running at http://localhost:${env.API_PORT}/api/health`);
 });
+
+/** Lets running requests finish, then closes the database connections. */
+function shutDown() {
+  setTimeout(() => process.exit(1), 10_000).unref();
+  server.close(async () => {
+    await db.$client.end();
+    process.exit(0);
+  });
+}
+process.once("SIGTERM", shutDown);
+process.once("SIGINT", shutDown);

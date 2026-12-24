@@ -7,8 +7,13 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
+    "@packpass/db": "*",
     "@packpass/shared": "*",
-    "express": "^5.3.0"
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "pino": "^10.4.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
