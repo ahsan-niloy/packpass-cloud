@@ -134,7 +134,7 @@ Detailed steps: [docs/phase-1.md](docs/phase-1.md)
 - [x] Docker Compose with PostgreSQL and a local email inbox
 - [x] Database schema, migrations and demo data
 - [x] Error handling, logging and a health check page
-- [ ] GitHub Actions: type check, lint, tests, Docker build, secret scan
+- [x] GitHub Actions: type check, lint, tests, Docker build, secret scan
 
 **Done when:** one command starts everything, and all checks pass on GitHub.
 

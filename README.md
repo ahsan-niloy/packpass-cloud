@@ -2,7 +2,7 @@
 
 A mobile-first web app where students find campus events on a map, hold seats, check out and get a QR ticket. Built with React, Express and PostgreSQL in TypeScript, and planned for AWS.
 
-**Status:** early development. See [PLAN.md](PLAN.md) for the full plan and [docs/phase-1.md](docs/phase-1.md) for the current phase.
+**Status:** early development. See [PLAN.md](PLAN.md) for the full plan and [docs/phase-1.md](docs/phase-1.md) for the current phase. The main choices are explained in [docs/decisions](docs/decisions/README.md).
 
 ## Run it
 
@@ -46,7 +46,10 @@ npm run lint
 npm run format:check
 npm test
 npm run build
+npm run docker:check
 ```
+
+`npm run docker:check` builds the API's Docker image, starts it and checks that it answers. GitHub runs all of these on every pull request, plus a check that migrations match the schema, a secret scan and a dependency audit.
 
 ## Structure
 
@@ -56,4 +59,5 @@ npm run build
 | `apps/api` | Express API |
 | `packages/shared` | Zod rules and types used by both |
 | `db` | Database tables, migrations and demo data |
-| `docker/postgres` | Creates the test database on first start |
+| `docker/` | Creates the test database on first start, and checks the API image |
+| `docs/decisions` | Short notes on the main technical choices |

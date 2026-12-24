@@ -10,7 +10,7 @@ const db = createDb(env.DATABASE_URL);
 // Without this, a database restart would stop the API.
 db.$client.on("error", (err) => logger.error({ err }, "lost a database connection"));
 
-const server = createApp({ db, logger }).listen(env.API_PORT, "127.0.0.1", (error) => {
+const server = createApp({ db, logger }).listen(env.API_PORT, env.API_HOST, (error) => {
   if (error) throw error;
   logger.info(`API running at http://localhost:${env.API_PORT}/api/health`);
 });

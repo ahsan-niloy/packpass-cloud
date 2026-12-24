@@ -14,8 +14,9 @@ concurrency:
 
 jobs:
   checks:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # ARM, the same as the API image on Lambda.
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
     services:
       db:
         image: postgres:18-alpine
@@ -41,6 +42,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - run: npm audit --audit-level=high
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run format:check
@@ -50,6 +52,8 @@ jobs:
           npm run db:generate
           test -z "$(git status --porcelain db/migrations)"
       - run: npm run build
+      - name: API image builds and answers
+        run: npm run docker:check
 
   secrets:
     runs-on: ubuntu-latest
