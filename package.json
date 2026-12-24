@@ -7,7 +7,8 @@
   },
   "workspaces": [
     "apps/*",
-    "packages/*"
+    "packages/*",
+    "db"
   ],
   "scripts": {
     "dev": "npm run services && concurrently -k -n api,web -c blue,yellow \"npm run dev -w @packpass/api\" \"npm run dev -w @packpass/web\"",
@@ -18,7 +19,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "build": "npm run build -w @packpass/web"
+    "build": "npm run build -w @packpass/web",
+    "db:generate": "npm run generate -w @packpass/db",
+    "db:migrate": "npm run migrate -w @packpass/db",
+    "db:reset": "npm run services && npm run reset -w @packpass/db"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -30,5 +34,10 @@
     "typescript": "6.0",
     "typescript-eslint": "^8.77.0",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@esbuild-kit/core-utils": {
+      "esbuild": "^0.25.0"
+    }
   }
 }
