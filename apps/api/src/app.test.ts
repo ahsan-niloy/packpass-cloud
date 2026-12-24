@@ -121,4 +121,6 @@ test("missing settings are named, and their values are not shown", () => {
   expect(() => readEnv({ DATABASE_URL: "secret-value" })).toThrow("DATABASE_URL: is not valid");
   expect(() => readEnv({ DATABASE_URL: "secret-value" })).not.toThrow("secret-value");
   expect(readEnv({ DATABASE_URL: "postgresql://localhost/packpass" }).API_PORT).toBe(3001);
+  // Must stay private to this computer unless a setting says otherwise.
+  expect(readEnv({ DATABASE_URL: "postgresql://localhost/packpass" }).API_HOST).toBe("127.0.0.1");
 });

@@ -19,7 +19,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "build": "npm run build -w @packpass/web",
+    "build": "npm run build -w @packpass/api && npm run build -w @packpass/web",
+    "docker:check": "sh docker/check-api-image.sh",
     "db:generate": "npm run generate -w @packpass/db",
     "db:migrate": "npm run migrate -w @packpass/db",
     "db:reset": "npm run services && npm run reset -w @packpass/db"

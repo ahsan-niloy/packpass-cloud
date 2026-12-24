@@ -98,7 +98,7 @@ Also: `CHECK` rules for prices of 0 or more, end time after start time, and an e
 - Multi-stage build on Node 24, ARM, running as a non-root user
 - Includes AWS Lambda Web Adapter, so the same image runs on the Mac, Lambda or Fargate
 
-**Check:** the built container answers `/api/health`.
+**Check:** `npm run docker:check` builds the image, and the container answers `/api/health` and `/api/health/db`, does not run as root and stops cleanly.
 
 ### 8. GitHub checks
 
@@ -133,10 +133,10 @@ Checks come first so that everything after them is tested. This splits the "one 
 ## Done when
 
 - [ ] A fresh clone runs with `npm install`, copying `.env.example`, and `npm run dev`
-- [ ] The status page shows data from PostgreSQL
-- [ ] The database itself rejects two active tickets for one seat
+- [x] The status page shows data from PostgreSQL
+- [x] The database itself rejects two active tickets for one seat
 - [ ] All GitHub checks pass on the main branch
-- [ ] No secrets are in the repo
+- [x] No secrets are in the repo
 - [ ] Ahsan has tried it and approved Phase 2
 
 ## Needed from Ahsan

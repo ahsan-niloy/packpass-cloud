@@ -1,0 +1,40 @@
+# Suggests updates once a week. Small updates come together in one pull request.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      small-updates:
+        update-types: [minor, patch]
+    ignore:
+      # typescript-eslint does not support newer versions yet. See docs/phase-1.md.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # Must match the Node version we run.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: docker
+    directory: /apps/api
+    schedule:
+      interval: weekly
+    ignore:
+      # Change it together with .nvmrc, once Lambda supports the new version.
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      # Must match the version Neon runs.
+      - dependency-name: postgres
+        update-types: ["version-update:semver-major"]
