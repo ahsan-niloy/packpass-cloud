@@ -1,14 +1,17 @@
-import { Link } from "react-router";
+import { ButtonLink } from "../components/Button.tsx";
+import { Message } from "../components/Message.tsx";
+import { Page } from "../components/Page.tsx";
 
 export function NotFoundPage() {
   return (
-    <main className="page message">
+    <Page>
       <title>Page not found | PackPass</title>
-      <h1>This page does not exist</h1>
-      <p className="muted">The link may be old, or the address may have a typo.</p>
-      <Link className="btn" to="/">
-        Go to the home page
-      </Link>
-    </main>
+      <Message
+        as="h1"
+        title="This page does not exist"
+        text="The link may be old, or the address may have a typo."
+        action={<ButtonLink to="/">Go to the home page</ButtonLink>}
+      />
+    </Page>
   );
 }

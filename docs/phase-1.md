@@ -20,6 +20,7 @@ Checked on 2026-12-23.
 | PostgreSQL | 18 | Neon's default, so local and production match |
 | Drizzle | 0.45 | 1.0 is still in beta |
 | React, Vite, React Router | 19, 8, 8 | |
+| Tailwind CSS | 4 | Theme in `apps/web/src/styles/theme.css` |
 | Express, Zod | 5, 4 | |
 | Vitest, ESLint | 5, 10 | |
 
@@ -85,7 +86,7 @@ Also: `CHECK` rules for prices of 0 or more, end time after start time, and an e
 ### 6. Web base
 
 - React app with routing, a "not found" page and an error screen
-- Design tokens and the Outfit font copied from the course app
+- Tailwind CSS, with the design tokens as its theme, and the Outfit font
 - A small API client that uses the shared Zod types
 - A temporary status page showing API health and the building list
 - Vite forwards `/api` to the API, so the browser sees one address, as it will in production

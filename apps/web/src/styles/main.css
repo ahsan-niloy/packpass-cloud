@@ -1,0 +1,38 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+@font-face {
+  font-family: "Outfit";
+  src: url("../assets/fonts/Outfit.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer base {
+  /* Light mode only, including scrollbars and form controls. */
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-surface text-base text-ink antialiased;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    @apply shadow-focus outline-none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}

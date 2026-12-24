@@ -52,7 +52,7 @@ npm run build
 
 | Folder | What it holds |
 | --- | --- |
-| `apps/web` | React app |
+| `apps/web` | React app. Colors, type and spacing are in `src/styles/theme.css` |
 | `apps/api` | Express API |
 | `packages/shared` | Zod rules and types used by both |
 | `db` | Database tables, migrations and demo data |

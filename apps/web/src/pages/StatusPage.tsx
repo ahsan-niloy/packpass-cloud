@@ -1,8 +1,8 @@
-import { healthSchema, venueListSchema } from "@packpass/shared";
+import { healthSchema, venueListSchema, type Venue } from "@packpass/shared";
+import { Button } from "../components/Button.tsx";
+import { Message } from "../components/Message.tsx";
+import { Page } from "../components/Page.tsx";
 import { useApi } from "../lib/use-api.ts";
-import "./status.css";
-
-const labels = { loading: "Checking...", ready: "Working", failed: "Not answering" };
 
 /** Temporary page that proves data travels from the database to the screen. */
 export function StatusPage() {
@@ -17,55 +17,63 @@ export function StatusPage() {
   };
 
   return (
-    <main className="page">
-      <div className="status-head">
-        <h1>PackPass is being built</h1>
-        <p className="muted">This page checks that each part is connected.</p>
-      </div>
+    <Page>
+      <h1 className="text-h1 font-bold">PackPass is being built</h1>
+      <p className="mt-2 text-muted">This page checks that each part is connected.</p>
 
-      <dl className="checks" aria-live="polite">
-        <Check name="API" state={api.state.status} />
-        <Check name="Database" state={database.state.status} />
+      <dl className="mt-6 mb-10 grid gap-3 md:grid-cols-2" aria-live="polite">
+        <Check name="API" status={api.state.status} />
+        <Check name="Database" status={database.state.status} />
       </dl>
 
-      <section aria-labelledby="venues-title">
-        {venues.state.status === "loading" && <p role="status">Loading buildings...</p>}
-        {venues.state.status === "failed" && (
-          <div className="message" role="alert">
-            <h2 id="venues-title">Buildings could not be loaded</h2>
-            <p className="muted">{venues.state.error.message}</p>
-            <button type="button" className="btn" onClick={retryAll}>
-              Try again
-            </button>
-          </div>
-        )}
-        {venues.state.status === "ready" && (
-          <>
-            <h2 id="venues-title">{venues.state.data.venues.length} campus buildings</h2>
-            <ul className="venues">
-              {venues.state.data.venues.map((venue) => (
-                <li key={venue.id}>
-                  <strong>{venue.name}</strong>
-                  <span className="muted">
-                    {venue.isOpen
-                      ? `${venue.rooms} rooms, up to ${venue.capacity} people`
-                      : "Not open for events"}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-      </section>
-    </main>
+      {venues.state.status === "loading" && <p role="status">Loading buildings...</p>}
+      {venues.state.status === "failed" && (
+        <Message
+          alert
+          title="Buildings could not be loaded"
+          text={venues.state.error.message}
+          action={<Button onClick={retryAll}>Try again</Button>}
+        />
+      )}
+      {venues.state.status === "ready" && <Buildings venues={venues.state.data.venues} />}
+    </Page>
   );
 }
 
-function Check({ name, state }: { name: string; state: keyof typeof labels }) {
+const checks = {
+  loading: { label: "Checking...", color: "text-muted" },
+  ready: { label: "Working", color: "text-success" },
+  failed: { label: "Not answering", color: "text-danger" },
+};
+
+function Check({ name, status }: { name: string; status: keyof typeof checks }) {
+  const { label, color } = checks[status];
   return (
-    <div className="check">
-      <dt>{name}</dt>
-      <dd data-state={state}>{labels[state]}</dd>
+    <div className="flex justify-between gap-4 rounded-md bg-sunken px-5 py-4">
+      <dt className="font-semibold">{name}</dt>
+      <dd className={color}>{label}</dd>
     </div>
+  );
+}
+
+function Buildings({ venues }: { venues: Venue[] }) {
+  return (
+    <section aria-labelledby="buildings">
+      <h2 id="buildings" className="text-h2 font-bold">
+        {venues.length} campus buildings
+      </h2>
+      <ul className="mt-4 grid gap-x-8 md:grid-cols-2 lg:grid-cols-3">
+        {venues.map((venue) => (
+          <li key={venue.id} className="border-b border-line py-3">
+            <p className="font-semibold">{venue.name}</p>
+            <p className="text-sm text-muted">
+              {venue.isOpen
+                ? `${venue.rooms} rooms, up to ${venue.capacity} people`
+                : "Not open for events"}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

@@ -1,13 +1,19 @@
-/** Shown when a page breaks. It uses plain HTML, so it still works if the rest does not. */
+import { Button } from "../components/Button.tsx";
+import { Message } from "../components/Message.tsx";
+import { Page } from "../components/Page.tsx";
+
+/** Shown when a page breaks. */
 export function ErrorPage() {
   return (
-    <main className="page message" role="alert">
+    <Page>
       <title>Something went wrong | PackPass</title>
-      <h1>Something went wrong</h1>
-      <p className="muted">This page could not be shown. Refreshing usually fixes it.</p>
-      <button type="button" className="btn" onClick={() => window.location.reload()}>
-        Refresh the page
-      </button>
-    </main>
+      <Message
+        as="h1"
+        alert
+        title="Something went wrong"
+        text="This page could not be shown. Refreshing usually fixes it."
+        action={<Button onClick={() => window.location.reload()}>Refresh the page</Button>}
+      />
+    </Page>
   );
 }
