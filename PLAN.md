@@ -130,10 +130,10 @@ Phases 1-5 run on the Mac and cost nothing. Each phase is its own pull request, 
 Detailed steps: [docs/phase-1.md](docs/phase-1.md)
 
 - [x] Create the project folders and GitHub repo
-- [ ] Set up the React app, Express API and shared package
+- [x] Set up the React app, Express API and shared package
 - [x] Docker Compose with PostgreSQL and a local email inbox
 - [x] Database schema, migrations and demo data
-- [ ] Error handling, logging and a health check page
+- [x] Error handling, logging and a health check page
 - [ ] GitHub Actions: type check, lint, tests, Docker build, secret scan
 
 **Done when:** one command starts everything, and all checks pass on GitHub.

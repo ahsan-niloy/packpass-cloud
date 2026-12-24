@@ -11,14 +11,16 @@ You need Node 24 and Docker.
 ```
 npm install
 cp .env.example .env
-npm run db:reset
 npm run dev
 ```
+
+The first run also creates the tables and loads the demo data.
 
 | What | Address |
 | --- | --- |
 | Web app | http://localhost:5173 |
-| API health check | http://localhost:3001/api/health |
+| API health check | http://localhost:3001/api/health and `/api/health/db` |
+| Buildings | http://localhost:3001/api/venues |
 | Email inbox (Mailpit) | http://localhost:8025 |
 | PostgreSQL | `127.0.0.1:5434`, databases `packpass` and `packpass_test` |
 

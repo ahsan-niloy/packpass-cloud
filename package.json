@@ -11,7 +11,7 @@
     "db"
   ],
   "scripts": {
-    "dev": "npm run services && concurrently -k -n api,web -c blue,yellow \"npm run dev -w @packpass/api\" \"npm run dev -w @packpass/web\"",
+    "dev": "npm run services && npm run first-run -w @packpass/db && concurrently -k -n api,web -c blue,yellow \"npm run dev -w @packpass/api\" \"npm run dev -w @packpass/web\"",
     "services": "docker compose up -d --wait",
     "services:stop": "docker compose down",
     "typecheck": "npm run typecheck --workspaces",

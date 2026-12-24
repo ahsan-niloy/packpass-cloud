@@ -2,10 +2,14 @@
   "name": "@packpass/db",
   "private": true,
   "type": "module",
-  "exports": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing.ts"
+  },
   "scripts": {
     "generate": "drizzle-kit generate",
     "migrate": "tsx --env-file-if-exists=../.env src/migrate-cli.ts",
+    "first-run": "tsx --env-file-if-exists=../.env src/first-run-cli.ts",
     "reset": "tsx --env-file-if-exists=../.env src/reset-cli.ts",
     "typecheck": "tsc -p ."
   },

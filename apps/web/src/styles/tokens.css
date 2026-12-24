@@ -1,0 +1,223 @@
+/* ==========================================================================
+   PackPass design tokens
+   Three layers: primitive (raw values) > semantic (purpose) > component.
+   Components only ever read semantic or component tokens, never raw hex.
+   Light mode only for now.
+   ========================================================================== */
+
+:root {
+  /* ---------- 1. PRIMITIVES ---------- */
+
+  /* Map colors: the only colorful parts of the map. Buildings stay neutral so
+     the green grass and blue windows are what people use to tell them apart. */
+  --map-grass-100: #d9f0cc;
+  --map-grass-300: #a9db92;
+  --map-grass-500: #6fbf5a;
+  --map-window-300: #9ccbf5;
+  --map-window-500: #4a9bea;
+  --map-wall: #f4f2f8;
+  --map-wall-shade: #e4e1ec;
+  --map-roof: #ffffff;
+  --map-road: #eceaf1;
+  --map-water: #cfe6f7;
+
+  /* Club categories (the six TRUSU groups). Solid = icons and fills.
+     Tint = soft background. Text = readable on the tint (AA). */
+  --cat-academic: #3b5bdb;
+  --cat-academic-tint: #e7ecff;
+  --cat-academic-text: #2b44b0;
+  --cat-athletic: #2f9e44;
+  --cat-athletic-tint: #e3f6e8;
+  --cat-athletic-text: #1f7a33;
+  --cat-common: #0fa3a3;
+  --cat-common-tint: #ddf4f4;
+  --cat-common-text: #0b7272;
+  --cat-ethnic: #e8920c;
+  --cat-ethnic-tint: #fff0d4;
+  --cat-ethnic-text: #8f5200;
+  --cat-political: #d6293e;
+  --cat-political-tint: #ffe3e6;
+  --cat-political-text: #b01d31;
+  --cat-religious: #8e4cc0;
+  --cat-religious-tint: #f3e8fa;
+  --cat-religious-text: #7435a0;
+
+  /* Status */
+  --status-success: #1a7f46;
+  --status-success-tint: #ddf3e6;
+  --status-warning-text: #8a5300;
+  --status-warning-tint: #fff3d6;
+  --status-danger: #c8202f;
+  --status-danger-tint: #ffe3e6;
+  --status-info: #1f62c4;
+  --status-info-tint: #e1edfc;
+
+  /* Type */
+  --font-sans: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  /* Type scale (mobile first). size / line-height / tracking */
+  --text-display: 2.75rem;
+  --lh-display: 1.02;
+  --ls-display: -0.035em; /* 44 */
+  --text-h1: 2rem;
+  --lh-h1: 1.1;
+  --ls-h1: -0.03em; /* 32 */
+  --text-h2: 1.5rem;
+  --lh-h2: 1.2;
+  --ls-h2: -0.02em; /* 24 */
+  --text-h3: 1.25rem;
+  --lh-h3: 1.25;
+  --ls-h3: -0.01em; /* 20 */
+  --text-lg: 1.125rem;
+  --lh-lg: 1.45; /* 18 */
+  --text-body: 1rem;
+  --lh-body: 1.5; /* 16 */
+  --text-sm: 0.875rem;
+  --lh-sm: 1.45; /* 14 */
+  --text-xs: 0.75rem;
+  --lh-xs: 1.35;
+  --ls-xs: 0.01em; /* 12 */
+
+  /* Spacing: 4px base */
+  --space-1: 0.25rem; /* 4  */
+  --space-2: 0.5rem; /* 8  */
+  --space-3: 0.75rem; /* 12 */
+  --space-4: 1rem; /* 16 */
+  --space-5: 1.25rem; /* 20 */
+  --space-6: 1.5rem; /* 24 */
+  --space-8: 2rem; /* 32 */
+  --space-10: 2.5rem; /* 40 */
+  --space-14: 3.5rem; /* 56 */
+  --space-18: 4.5rem; /* 72 */
+
+  /* Radius: large and friendly. Radius scales with size of the thing. */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 20px; /* inputs, small cards */
+  --radius-lg: 28px; /* event cards, photos */
+  --radius-xl: 36px; /* sheets, tickets, phone-width panels */
+  --radius-pill: 999px;
+
+  /* Layout */
+  --touch-min: 44px;
+  --nav-height: 68px;
+  --gutter: 16px;
+  --container: 1280px;
+  --bp-sm: 480px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 340ms;
+}
+
+/* ---------- 2. PALETTE: Sunbeam ---------- */
+:root {
+  --brand-50: #fffaeb;
+  --brand-100: #fff0bf;
+  --brand-500: #ffc21a;
+  --brand-600: #f2b000;
+  --brand-700: #7a5600; /* text-safe yellow on white (6.6:1) */
+  --on-brand: #1b1600;
+
+  --accent-100: #ffe0ec;
+  --accent-500: #d81b6a; /* hot pink: saves, live, highlights */
+  --accent-600: #b8135a;
+  --on-accent: #ffffff;
+
+  --ink: #1b1600;
+  --ink-2: #625a44;
+  --line: #efe9d6;
+  --line-strong: #ddd4b8;
+  --canvas: #ffffff;
+  --sunken: #fbf8ee;
+  --shadow-rgb: 27 22 0;
+  --brand-rgb: 255 194 26;
+}
+
+/* ---------- 3. SEMANTIC TOKENS: what components read ---------- */
+:root {
+  --color-action: var(--brand-500);
+  --color-action-hover: var(--brand-600);
+  --color-action-pressed: var(--brand-700);
+  --color-on-action: var(--on-brand);
+  --color-action-tint: var(--brand-100);
+  --color-action-text: var(--brand-700); /* brand-colored text on white or tint */
+
+  --color-highlight: var(--accent-500); /* "Free", saved heart, live */
+  --color-highlight-tint: var(--accent-100);
+  --color-on-highlight: var(--on-accent);
+
+  --color-text: var(--ink);
+  --color-text-muted: var(--ink-2);
+  --color-border: var(--line);
+  --color-border-strong: var(--line-strong);
+  --color-surface: var(--canvas);
+  --color-surface-sunken: var(--sunken);
+  --color-focus: var(--ink);
+
+  --color-success: var(--status-success);
+  --color-danger: var(--status-danger);
+
+  /* Elevation (tinted with the palette ink, never neutral grey) */
+  --shadow-1: 0 1px 2px rgb(var(--shadow-rgb) / 0.06), 0 6px 16px rgb(var(--shadow-rgb) / 0.06);
+  --shadow-2: 0 2px 4px rgb(var(--shadow-rgb) / 0.06), 0 14px 32px rgb(var(--shadow-rgb) / 0.12);
+  --shadow-sheet: 0 -8px 40px rgb(var(--shadow-rgb) / 0.16);
+  --shadow-action: 0 8px 20px rgb(var(--brand-rgb) / 0.32);
+  --ring: 0 0 0 3px var(--color-surface), 0 0 0 5px var(--color-focus);
+}
+
+/* ---------- 4. COMPONENT TOKENS ---------- */
+:root {
+  --button-height: 52px;
+  --button-height-sm: 44px;
+  --button-radius: var(--radius-pill);
+  --button-pad-x: var(--space-6);
+
+  --input-height: 56px;
+  --input-radius: var(--radius-md);
+  --input-border: var(--color-border-strong);
+
+  --chip-height: 44px;
+  --chip-radius: var(--radius-pill);
+
+  --card-radius: var(--radius-lg);
+  --card-photo-ratio: 4 / 3.4;
+  --sheet-radius: var(--radius-xl);
+  --ticket-radius: var(--radius-xl);
+  --search-height: 60px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --text-display: 4rem; /* 64 */
+    --text-h1: 2.5rem; /* 40 */
+    --text-h2: 1.75rem; /* 28 */
+    --gutter: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --text-display: 5.5rem; /* 88 */
+    --gutter: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}
