@@ -17,7 +17,8 @@ export DATABASE_URL
 docker build --provenance=false --platform linux/arm64 -f apps/api/Dockerfile -t "$image" .
 
 container=$(docker run -d --platform linux/arm64 --read-only -p 127.0.0.1::3001 \
-  --add-host host.docker.internal:host-gateway -e DATABASE_URL "$image")
+  --add-host host.docker.internal:host-gateway -e DATABASE_URL \
+  -e APP_URL=http://localhost:5173 -e SMTP_URL=smtp://127.0.0.1:1025 -e MAIL_FROM=packpass@example.com "$image")
 trap 'docker rm -f "$container" >/dev/null' EXIT
 address=$(docker port "$container" 3001/tcp)
 

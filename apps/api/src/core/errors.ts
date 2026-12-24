@@ -6,12 +6,22 @@ import type { Logger } from "./logger.ts";
 export class ApiError extends Error {
   readonly status: number;
   readonly code: string;
+  readonly fields?: Record<string, string>;
+  readonly retryAfter?: number;
 
-  constructor(status: number, code: string, message: string) {
+  constructor(
+    status: number,
+    code: string,
+    message: string,
+    // fields: what to fix in a form. retryAfter: seconds to wait.
+    extra: { fields?: Record<string, string>; retryAfter?: number } = {},
+  ) {
     super(message);
     this.name = "ApiError";
     this.status = status;
     this.code = code;
+    this.fields = extra.fields;
+    this.retryAfter = extra.retryAfter;
   }
 }
 
@@ -25,8 +35,9 @@ function fromExpress(error: unknown): ApiError | undefined {
   return undefined;
 }
 
-function send(res: Response, { status, code, message }: ApiError) {
-  const body: ErrorBody = { error: { code, message, requestId: res.locals.requestId } };
+function send(res: Response, { status, code, message, fields, retryAfter }: ApiError) {
+  const body: ErrorBody = { error: { code, message, requestId: res.locals.requestId, fields } };
+  if (retryAfter !== undefined) res.setHeader("Retry-After", retryAfter);
   res.status(status).json(body);
 }
 

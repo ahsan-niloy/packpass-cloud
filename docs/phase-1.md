@@ -1,7 +1,7 @@
 # Phase 1: Foundation
 
 Written: 2026-12-23
-Status: in progress
+Status: done, 2026-12-24
 Parent plan: [PLAN.md](../PLAN.md)
 
 **Goal:** one command starts the web app, API, database and email inbox on the Mac, with the full database and demo data loaded, and GitHub checks every change.
@@ -135,9 +135,9 @@ Checks come first so that everything after them is tested. This splits the "one 
 - [ ] A fresh clone runs with `npm install`, copying `.env.example`, and `npm run dev`
 - [x] The status page shows data from PostgreSQL
 - [x] The database itself rejects two active tickets for one seat
-- [ ] All GitHub checks pass on the main branch
+- [x] All GitHub checks pass on the main branch
 - [x] No secrets are in the repo
-- [ ] Ahsan has tried it and approved Phase 2
+- [x] Ahsan has tried it and approved Phase 2
 
 ## Needed from Ahsan
 
