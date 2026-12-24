@@ -1,41 +1,29 @@
-import type { Server } from "node:http";
-import type { AddressInfo } from "node:net";
 import { createDb, type Db } from "@packpass/db";
-import { rebuild, seed } from "@packpass/db/testing";
 import { errorSchema, healthSchema, venueListSchema } from "@packpass/shared";
 import { afterAll, beforeAll, expect, test } from "vitest";
-import { createApp } from "./app.ts";
 import { readEnv } from "./core/env.ts";
-import { createLogger } from "./core/logger.ts";
+import { demoDatabase, startApi, type TestApi } from "./testing.ts";
 
-const url = process.env.TEST_DATABASE_URL;
-if (!url) throw new Error("TEST_DATABASE_URL is missing. Copy .env.example to .env first.");
-
-const logs: string[] = [];
-const logger = createLogger("info", { write: (line) => void logs.push(line) });
-const servers: Server[] = [];
+const servers: TestApi[] = [];
+let logs: string[];
+let logger: TestApi["logger"];
 let db: Db;
 let brokenDb: Db;
 let api: string;
 let brokenApi: string;
 
-async function start(database: Db) {
-  const server = createApp({ db: database, logger }).listen(0, "127.0.0.1");
-  servers.push(server);
-  await new Promise((resolve) => server.once("listening", resolve));
-  return `http://127.0.0.1:${(server.address() as AddressInfo).port}/api`;
-}
-
 beforeAll(async () => {
-  db = createDb(url);
-  await rebuild(db, url);
-  await seed(db, url);
+  db = await demoDatabase();
   brokenDb = createDb("postgresql://user:hidden-password@127.0.0.1:1/nothing");
-  [api, brokenApi] = await Promise.all([start(db), start(brokenDb)]);
+  const working = await startApi(db);
+  const broken = await startApi(brokenDb, working);
+  servers.push(working, broken);
+  ({ logs, logger, url: api } = working);
+  brokenApi = broken.url;
 });
 
 afterAll(async () => {
-  await Promise.all(servers.map((server) => new Promise((resolve) => server.close(resolve))));
+  await Promise.all(servers.map((server) => server.close()));
   await Promise.all([db.$client.end(), brokenDb.$client.end()]);
 });
 
@@ -117,10 +105,24 @@ test("logs never hold passwords, tokens or query values", async () => {
 });
 
 test("missing settings are named, and their values are not shown", () => {
+  const settings = {
+    DATABASE_URL: "postgresql://localhost/packpass",
+    APP_URL: "https://packpass.example/",
+    SMTP_URL: "smtp://localhost:1025",
+    MAIL_FROM: "packpass@example.com",
+  };
   expect(() => readEnv({})).toThrow("DATABASE_URL: is missing");
-  expect(() => readEnv({ DATABASE_URL: "secret-value" })).toThrow("DATABASE_URL: is not valid");
-  expect(() => readEnv({ DATABASE_URL: "secret-value" })).not.toThrow("secret-value");
-  expect(readEnv({ DATABASE_URL: "postgresql://localhost/packpass" }).API_PORT).toBe(3001);
+  const wrong = () => readEnv({ ...settings, DATABASE_URL: "secret-value" });
+  expect(wrong).toThrow("DATABASE_URL: is not valid");
+  expect(wrong).not.toThrow("secret-value");
+  // Login cookies need https everywhere except on this computer.
+  expect(() => readEnv({ ...settings, APP_URL: "http://packpass.example" })).toThrow("APP_URL");
+  expect(readEnv({ ...settings, APP_URL: "http://localhost:5173" }).APP_URL).toBeTruthy();
   // Must stay private to this computer unless a setting says otherwise.
-  expect(readEnv({ DATABASE_URL: "postgresql://localhost/packpass" }).API_HOST).toBe("127.0.0.1");
+  expect(readEnv(settings)).toMatchObject({
+    API_HOST: "127.0.0.1",
+    API_PORT: 3001,
+    APP_URL: "https://packpass.example",
+    PROXY_HOPS: 0,
+  });
 });

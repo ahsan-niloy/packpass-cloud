@@ -2,7 +2,7 @@
 
 A mobile-first web app where students find campus events on a map, hold seats, check out and get a QR ticket. Built with React, Express and PostgreSQL in TypeScript, and planned for AWS.
 
-**Status:** early development. See [PLAN.md](PLAN.md) for the full plan and [docs/phase-1.md](docs/phase-1.md) for the current phase. The main choices are explained in [docs/decisions](docs/decisions/README.md).
+**Status:** early development. See [PLAN.md](PLAN.md) for the full plan and [docs/phase-2.md](docs/phase-2.md) for the current phase. The main choices are explained in [docs/decisions](docs/decisions/README.md).
 
 ## Run it
 
@@ -13,6 +13,8 @@ npm install
 cp .env.example .env
 npm run dev
 ```
+
+After pulling changes, compare your `.env` with `.env.example`: the API names any setting that is missing.
 
 The first run also creates the tables and loads the demo data.
 

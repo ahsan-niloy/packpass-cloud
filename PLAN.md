@@ -1,7 +1,7 @@
 # PackPass Cloud: development plan
 
-Last updated: 2026-12-23
-Status: Phase 1 in progress
+Last updated: 2026-12-24
+Status: Phase 2 in progress
 
 Cost and limit figures were checked against vendor pricing on 2026-12-23.
 
@@ -140,8 +140,10 @@ Detailed steps: [docs/phase-1.md](docs/phase-1.md)
 
 ### Phase 2: Accounts and events (API)
 
-- [ ] Sign up, email confirmation, login, logout, password reset
-- [ ] Sessions, CSRF protection, login lockout, rate limits
+Detailed steps: [docs/phase-2.md](docs/phase-2.md)
+
+- [x] Sign up, email confirmation, login, logout, password reset
+- [x] Sessions, CSRF protection, login lockout, rate limits
 - [ ] Roles: guest, student, door staff, organizer, club owner, admin
 - [ ] Event list, event details, search and filters
 - [ ] Tests that try to break the role rules, such as opening another club's data
@@ -253,4 +255,4 @@ Do the main parts of Phase 6 here to get a live link sooner and find deployment 
 
 ## 10. Next step
 
-Finish Phase 1 on the Mac. Nothing is created on AWS or Neon until the launch step is approved.
+Finish Phase 2 on the Mac. Nothing is created on AWS or Neon until the launch step is approved.
